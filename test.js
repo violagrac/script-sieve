@@ -1,0 +1,8 @@
+const audit = require('./audit')
+const assert = require('node:assert/strict')
+const rows = audit('తెలుగు\nతెలుగు  \nహలో world\n\nहिंदी','te')
+assert.deepEqual(rows.map(r=>r.flags),[[],['Duplicate','Spacing'],['Other script'],['Blank'],['Expected script missing','Other script']])
+assert.deepEqual(audit('कल\u200b','hi')[0].flags,['Hidden or replacement character'])
+assert(audit.preserves('మనం 10 గంటలకు','మనం 10 గంటలకు?'))
+assert(!audit.preserves('कल 10 बजे','कल 11 बजे'))
+assert(audit.preserves('आज monday','आज Monday।'))

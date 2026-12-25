@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">
+<title>Script Sieve</title><main><header>LANGUAGE QA <b>HI / TE</b></header>
+<h1>Script Sieve</h1>Spot possible transcription issues in Hindi and Telugu. Review each flag in context.
+<section><label for="raw">Original transcript</label><textarea id="raw">రేపు ఉదయం 10 గంటలకు కలుద్దామా</textarea><label for="edited">Display text</label><textarea id="edited">రేపు ఉదయం 10 గంటలకు కలుద్దామా?</textarea><strong id="check"></strong><small>Compare words in order, ignoring punctuation and case. Check dates, amounts and punctuation manually.</small></section><h2>Batch review</h2><section><select id="lang" aria-label="Expected script"><option value="hi">Hindi</option><option value="te">Telugu</option></select>
+<button id="live">Fetch 10 Wikipedia titles</button>
+<small id="status">Practice lines · one item per row</small>
+<textarea id="input" aria-label="Review lines" rows="5"></textarea>
+<small>Only the selected language is sent to Wikipedia. Mixed scripts can be intentional.</small></section>
+<section><output id="report"></output><button id="save">Download JSON</button></section></main>
+<script src="audit.js"></script><script src="app.js"></script></html>
